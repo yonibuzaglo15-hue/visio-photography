@@ -1162,7 +1162,7 @@ function BookingSection({ chosenPkg }) {
                   checked={subscriptionConsent}
                   onChange={(event) => setSubscriptionConsent(event.target.checked)}
                 />
-                <span className="visio-copy" style={{ color: C.text }}>אני מאשר/ת חיוב חודשי של ₪50 + מע״מ עבור מנוי הסיור הווירטואלי החל מתום החודש החינמי, ניתן לבטל בכל עת בוואטסאפ 053-352-3379 או במייל yoni@visioisrael.com</span>
+                <span className="visio-copy" style={{ color: C.text }}>אני מאשר/ת חיוב חודשי של ₪50 + מע״מ עבור מנוי הסיור הווירטואלי החל מתום החודש החינמי, ניתן לבטל בכל עת בוואטסאפ 053-352-3379 או במייל yoni@visioisrael.com. לאחר האישור החיוב החודשי ימשיך אוטומטית עד לביטול.</span>
               </label>
             )}
             <label className="visio-check-row" htmlFor="booking-owner-consent">

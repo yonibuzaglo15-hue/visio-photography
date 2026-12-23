@@ -37,8 +37,13 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: "amount mismatch" }, { status: 409 });
   }
   await approveGrowTransaction(note, { recurring });
-  if (recurring) order.recurringStatus = "active";
-  else {
+  if (note.cardToken) order.cardToken = String(note.cardToken);
+  if (recurring) {
+    order.recurringStatus = "active";
+    order.recurringTransactionId = String(note.transactionId || "");
+    order.recurringTransactionToken = String(note.transactionToken || "");
+    order.recurringAsmachta = String(note.asmachta || "");
+  } else {
     order.status = "paid";
     order.paidAt = new Date().toISOString();
     order.transactionId = String(note.transactionId || "");

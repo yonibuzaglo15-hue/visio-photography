@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { startCheckout, scheduleRecurring, parseSubscriptionConsent } from "../lib/payments/checkout.js";
+import { startCheckout, scheduleRecurring, parseSubscriptionConsent, cancelSubscription, chargeDueSubscriptions } from "../lib/payments/checkout.js";
 import { quotePackage, quoteTourMonth, recurringStartDate, VAT_RATE } from "../lib/payments/prices.js";
 import { growConfigured, growRecurringConfigured } from "../lib/payments/grow.js";
 import { getOrder, resetOrdersForTests } from "../lib/payments/orders.js";
@@ -52,7 +52,7 @@ describe("subscription consent", () => {
     }, "https://visioisrael.com");
     const order = await getOrder("booking-consent");
     expect(order.subscriptionConsent).toBe(true);
-    expect(order.subscriptionConsentVersion).toBe("2026-12-23");
+    expect(order.subscriptionConsentVersion).toBe("2026-12-23-auto");
     expect(order.subscriptionConsentText).toContain("₪50 + מע״מ");
     expect(Number.isFinite(Date.parse(order.subscriptionConsentAt))).toBe(true);
 
@@ -61,6 +61,14 @@ describe("subscription consent", () => {
     expect(scheduled.order.recurringStartsAt).toBe("2027-01-23");
     expect(scheduled.order.recurringStatus).toBe("scheduled");
     expect(recurringStartDate("2026-01-31")).toBe("2026-02-28");
+    expect(scheduled.order.reminderAt).toBe("2027-01-20");
+    expect(scheduled.order.reminderText).toContain("החודש החינמי מסתיים ב-2027-01-23");
+    expect(scheduled.order.reminderText).toContain("לביטול");
+
+    const cancelled = await cancelSubscription("booking-consent");
+    expect(cancelled.order.recurringStatus).toBe("cancelled");
+    const due = await chargeDueSubscriptions("2027-01-23");
+    expect(due).toEqual([]);
   });
 });
 
