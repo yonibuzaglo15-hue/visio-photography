@@ -22,6 +22,9 @@ export default function TermsPage() {
           <li key={term.title}><strong>{term.title}.</strong> {term.body}</li>
         ))}
       </ul>
+      <h2>מנוי הסיור וביטולו</h2>
+      <p>{PUBLIC_TERMS.find((term) => term.title === "סיור וירטואלי")?.body}</p>
+      <p><a href="/cancel">ביטול מנוי</a></p>
       <p>
         <a href="/broker-offer">תקנון מבצע מתווכים</a>
       </p>

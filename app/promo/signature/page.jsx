@@ -17,6 +17,7 @@ export default function SignaturePromoPage() {
         <a className="visio-btn" href="/legal/promo-signature.pdf">הורדת תקנון המבצע</a>
       </div>
       <PromoTerms source={SOURCE} />
+      <p><a href="/cancel">ביטול מנוי</a></p>
     </LegalPage>
   );
 }

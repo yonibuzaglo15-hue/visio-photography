@@ -22,6 +22,7 @@ export default function LegalPage({ kicker, title, children }) {
           <a href="/privacy">מדיניות פרטיות</a>
           <a href="/accessibility">הצהרת נגישות</a>
           <a href="/promo/signature">תקנון מבצע</a>
+          <a href="/cancel">ביטול מנוי</a>
           <CookieSettingsButton />
         </div>
         <p className="visio-footer-legal">
