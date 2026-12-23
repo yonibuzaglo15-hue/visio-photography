@@ -155,7 +155,7 @@ function openPane(pane) {
   window.dispatchEvent(new CustomEvent("visio-open-work", { detail: { id: pane.prop } }));
 }
 
-export default function DroneFloors({ packages, onNav, showVat, formatPrice }) {
+export default function DroneFloors({ packages, onNav, onChoose, showVat, formatPrice }) {
   const actRef = useRef(null);
   const canvasRef = useRef(null);
   const framesRef = useRef([]);
@@ -470,8 +470,8 @@ export default function DroneFloors({ packages, onNav, showVat, formatPrice }) {
                     <a href="/promo/signature">*בכפוף לתקנון המבצע</a>
                   </p>
                 )}
-                <button type="button" className="visio-btn visio-drone-cta" onClick={() => onNav("booking")}>
-                  הזמן עכשיו ← תשלום ביום הצילום
+                <button type="button" className="visio-btn visio-drone-cta" onClick={() => (onChoose ? onChoose(item.id) : onNav("booking"))}>
+                  הזמן ושלם
                 </button>
               </article>
             ))}

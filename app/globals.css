@@ -1304,6 +1304,8 @@ html:not(.sc-ready) .visio-assemble > span > span { transform: none; }
   color: var(--pub-text);
 }
 .visio-consent-input { width: 22px; height: 22px; margin: 4px 0 0; flex-shrink: 0; accent-color: var(--pub-ink); }
+.visio-checkout-summary { border: 1px solid var(--pub-rule); padding: 14px 16px; }
+.visio-checkout-summary .visio-copy { margin: 4px 0; }
 .visio-check-row {
   display: flex;
   align-items: flex-start;

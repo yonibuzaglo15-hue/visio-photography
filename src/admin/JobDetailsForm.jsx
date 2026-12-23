@@ -41,6 +41,8 @@ export default function JobDetailsForm({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [phoneWarning, setPhoneWarning] = useState(null);
+  const [tourDeliveredAt, setTourDeliveredAt] = useState("");
+  const [billingNote, setBillingNote] = useState("");
 
   useEffect(() => {
     let cancelled = false;
@@ -278,6 +280,34 @@ export default function JobDetailsForm({
               </select>
             </Field>
           </div>
+
+          {mode === "edit" && jobId && (
+            <Field label="תאריך מסירת קישור הסיור">
+              <input className="visio-admin-input" type="date" value={tourDeliveredAt} onChange={(e) => setTourDeliveredAt(e.target.value)} dir="ltr" />
+              <button
+                type="button"
+                className="visio-admin-btn-ghost"
+                style={{ marginTop: 8 }}
+                onClick={async () => {
+                  setBillingNote("");
+                  const res = await fetch(`/api/pipeline/jobs/${encodeURIComponent(jobId)}/billing`, {
+                    method: "POST",
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify({ tourLinkDeliveredAt: tourDeliveredAt }),
+                  });
+                  const data = await res.json().catch(() => ({}));
+                  if (!res.ok || !data.ok) {
+                    setBillingNote(data.error || "לא ניתן לקבוע את מועד החיוב");
+                    return;
+                  }
+                  setBillingNote(`החיוב החודשי יתחיל ב-${data.order?.recurringStartsAt || ""}`);
+                }}
+              >
+                קבע תחילת מנוי
+              </button>
+              {billingNote && <div style={{ fontSize: 12, marginTop: 6 }}>{billingNote}</div>}
+            </Field>
+          )}
 
           <Field label="הערות">
             <textarea

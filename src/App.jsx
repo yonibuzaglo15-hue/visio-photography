@@ -619,7 +619,7 @@ function PortfolioSection() {
 }
 
 /* ─── PRICING ─── */
-function PricingSection({ onNav }) {
+function PricingSection({ onNav, onChoose }) {
   const [showVat, setShowVat] = useState(false);
   const p = (base) => fmt(showVat ? base * (1 + VAT) : base);
   const gridRef = useRef(null);
@@ -692,7 +692,7 @@ function PricingSection({ onNav }) {
 
   return (
     <>
-      <DroneFloors packages={PACKAGES} onNav={onNav} showVat={showVat} formatPrice={p} />
+      <DroneFloors packages={PACKAGES} onNav={onNav} onChoose={onChoose} showVat={showVat} formatPrice={p} />
       <section id="pricing" className="visio-section" aria-label="חבילות ומחירים">
       {/* VAT toggle */}
       <div className="visio-switch">
@@ -720,8 +720,8 @@ function PricingSection({ onNav }) {
                 <a href="/promo/signature">*בכפוף לתקנון המבצע</a>
               </p>
             )}
-            <button className={`visio-btn block${pkg.recommended ? "" : " outline"}`} onClick={() => onNav("booking")} style={{ letterSpacing: ".1em" }}>
-              הזמן עכשיו ← תשלום ביום הצילום
+            <button className={`visio-btn block${pkg.recommended ? "" : " outline"}`} onClick={() => onChoose(pkg.id)} style={{ letterSpacing: ".1em" }}>
+              הזמן ושלם
             </button>
           </div>
         ))}
@@ -738,7 +738,7 @@ const HEB_DAYS = ["ראשון","שני","שלישי","רביעי","חמישי","
 const LAT_DAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
 const SLOTS = ["08:00","09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00","17:00"];
 
-function BookingSection() {
+function BookingSection({ chosenPkg }) {
   const today = new Date();
   const [yr, setYr] = useState(today.getFullYear());
   const [mo, setMo] = useState(today.getMonth());
@@ -749,6 +749,7 @@ function BookingSection() {
   const [customerType, setCustomerType] = useState("");
   const [ownerConsent, setOwnerConsent] = useState(false);
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [subscriptionConsent, setSubscriptionConsent] = useState(false);
   const [honeypot, setHoneypot] = useState("");
   const [paymentNote, setPaymentNote] = useState("");
   const [done, setDone] = useState(false);
@@ -775,6 +776,19 @@ function BookingSection() {
 
   const dim = getDIM(yr, mo), first = getFirst(yr, mo);
   const [sd, sm, sy] = selDate ? selDate.split("-").map(Number) : [];
+
+  useEffect(() => {
+    if (!chosenPkg) return;
+    setForm((current) => ({ ...current, pkg: chosenPkg }));
+    setSubscriptionConsent(false);
+  }, [chosenPkg]);
+
+  const quote = (() => {
+    const listed = PACKAGES.find((item) => item.id === form.pkg);
+    if (!listed) return null;
+    const vat = Math.round(listed.price * VAT * 100) / 100;
+    return { beforeVat: listed.price, vat, total: Math.round((listed.price + vat) * 100) / 100, name: listed.name };
+  })();
 
   const completeBooking = async () => {
     setBookingLoading(true);
@@ -807,9 +821,12 @@ function BookingSection() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           pkg: form.pkg,
+          name: form.name,
+          phone: form.phone,
           customerType,
           ownerConsent: "yes",
           termsAccepted: "yes",
+          subscriptionConsent: form.pkg === "FULL" && subscriptionConsent ? "yes" : "",
           company_website: honeypot,
           orderId: body.get("bookingRef"),
         }),
@@ -819,7 +836,8 @@ function BookingSection() {
         window.location.assign(pay.url);
         return;
       }
-      setPaymentNote(pay.message || "התשלום המקוון ייפתח בקרוב. ניצור איתכם קשר לתיאום התשלום.");
+      const totalLine = pay.quote?.total ? ` סה״כ כולל מע״מ: ₪${pay.quote.total}.` : "";
+      setPaymentNote(`${pay.message || "התשלום המקוון ייפתח בקרוב. ניצור איתכם קשר לתיאום התשלום."}${totalLine}`);
       setDone(true);
     } catch {
       setSubmitError("לא הצלחנו לשלוח את הבקשה.");
@@ -870,7 +888,7 @@ function BookingSection() {
           </div>
         ))}
       </div>
-      <button className="visio-btn outline" style={{ marginTop: 28 }} onClick={() => { setDone(false); setStep(1); setSelDate(null); setSelSlot(null); setCustomerType(""); setOwnerConsent(false); setTermsAccepted(false); setPaymentNote(""); }}>
+      <button className="visio-btn outline" style={{ marginTop: 28 }} onClick={() => { setDone(false); setStep(1); setSelDate(null); setSelSlot(null); setCustomerType(""); setOwnerConsent(false); setTermsAccepted(false); setSubscriptionConsent(false); setPaymentNote(""); }}>
         ← קביעת צילום נוסף
       </button>
     </section>
@@ -1002,7 +1020,7 @@ function BookingSection() {
             {/* Package select */}
             <div>
               <label className="visio-label" htmlFor="booking-pkg">חבילה</label>
-              <select id="booking-pkg" className="visio-input" value={form.pkg} onChange={e => setForm(f => ({ ...f, pkg: e.target.value }))}>
+              <select id="booking-pkg" className="visio-input" value={form.pkg} onChange={e => { setForm(f => ({ ...f, pkg: e.target.value })); setSubscriptionConsent(false); }}>
                 <option value="CONSULTATION">ייעוץ טלפוני — חינם</option>
                 <option value="PHOTOS">VISIO Essential — ₪365 + מע״מ</option>
                 <option value="PHOTOS_VIDEO">VISIO Motion — ₪400 + מע״מ</option>
@@ -1126,6 +1144,27 @@ function BookingSection() {
               <input id="booking-terms" className="visio-consent-input" type="checkbox" required checked={termsAccepted} onChange={(event) => setTermsAccepted(event.target.checked)} />
               <span className="visio-copy" style={{ color: C.text }}>קראתי ואני מאשר את <a href="/terms">התקנון</a> ואת <a href="/privacy">מדיניות הפרטיות</a></span>
             </label>
+            {quote && (
+              <div className="visio-checkout-summary" aria-live="polite">
+                <div className="visio-kicker">סיכום לתשלום</div>
+                <p className="visio-copy">{quote.name}</p>
+                <p className="visio-copy">מחיר: ₪{quote.beforeVat} + מע״מ</p>
+                <p className="visio-copy">מע״מ {Math.round(VAT * 100)}%: ₪{quote.vat}</p>
+                <p className="visio-copy"><strong>סה״כ כולל מע״מ: ₪{quote.total}</strong></p>
+              </div>
+            )}
+            {form.pkg === "FULL" && (
+              <label className="visio-check-row" htmlFor="booking-subscription-consent">
+                <input
+                  id="booking-subscription-consent"
+                  className="visio-consent-input"
+                  type="checkbox"
+                  checked={subscriptionConsent}
+                  onChange={(event) => setSubscriptionConsent(event.target.checked)}
+                />
+                <span className="visio-copy" style={{ color: C.text }}>אני מאשר/ת חיוב חודשי של ₪50 + מע״מ עבור מנוי הסיור הווירטואלי החל מתום החודש החינמי, ניתן לבטל בכל עת בוואטסאפ 053-352-3379 או במייל yoni@visioisrael.com</span>
+              </label>
+            )}
             <label className="visio-check-row" htmlFor="booking-owner-consent">
               <input
                 id="booking-owner-consent"
@@ -1237,6 +1276,7 @@ const NAV = [
 ═══════════════════════════════════ */
 export default function VisioApp() {
   const [active, setActive] = useState("home");
+  const [bookingPkg, setBookingPkg] = useState("FULL");
   const [menuOpen, setMenuOpen] = useState(false);
   useScrollCraft();
 
@@ -1358,8 +1398,8 @@ export default function VisioApp() {
       <main id="main" className="page-content">
         <HomeSection onNav={nav} />
         <PortfolioSection />
-        <PricingSection onNav={nav} />
-        <BookingSection />
+        <PricingSection onNav={nav} onChoose={(pkgId) => { setBookingPkg(pkgId); nav("booking"); }} />
+        <BookingSection chosenPkg={bookingPkg} />
         <CharterSection />
         <AboutSection onNav={nav} />
       </main>

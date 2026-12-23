@@ -1,5 +1,27 @@
 # VISIO Photography
 
+## Grow checkout
+
+Online payment stays off until these server variables are set:
+
+- `GROW_API_KEY`
+- `GROW_USER_ID`
+- `GROW_PAGE_CODE` — the one-time payment page
+- `GROW_RECURRING_PAGE_CODE` — the recurring standing-order page, used only after the customer checks the subscription box and the free month has ended
+- `GROW_API_URL` — optional. Defaults to the Grow sandbox `createPaymentProcess` URL. Set the production Meshulam URL when the Grow account is live.
+
+Without the one-time keys, the order is still saved and the visitor sees: התשלום המקוון ייפתח בקרוב. ניצור איתכם קשר לתיאום התשלום.
+
+The charged amount is computed on the server from the listed package price plus 18% VAT. A client amount is ignored. The package is marked paid only after Grow posts to `/api/payments/grow/notify` and the server calls `approveTransaction`. The success page does not mark an order paid.
+
+In the Grow dashboard, for both the one-time page and the recurring page:
+
+- Success URL: `https://visioisrael.com/checkout/success`
+- Cancel / failure URL: `https://visioisrael.com/checkout/cancel`
+- Server notify URL: `https://visioisrael.com/api/payments/grow/notify`
+
+Grow requires HTTPS notify URLs and does not call localhost. The recurring page must be a standing-order page. After the tour link is delivered, admin sets that date on the job. The monthly charge starts one calendar month later, and only if the customer checked the subscription consent.
+
 Hebrew site for VISIO real-estate photography. Portfolio cards can open a Matterport model or a tour hosted on this site.
 
 ## Adding a virtual tour
