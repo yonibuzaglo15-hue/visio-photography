@@ -1,4 +1,5 @@
 import { OWNER_CONSENT_TEXT } from "../../lib/booking-consent.js";
+import { SUBSCRIPTION_NOTICE_TEXT } from "./subscription-notice.js";
 
 // On-site terms. The full PDF is optional: /terms shows a download only when
 // public/terms/visio-terms.pdf is present.
@@ -9,7 +10,7 @@ export const PUBLIC_TERMS = [
   },
   {
     title: "אספקה",
-    body: "כל הצילומים יסופקו ב-Google Drive תוך 24 עד 48 שעות מהצילום.",
+    body: "כל הצילומים יסופקו ב-Google Drive עד 72 שעות מהצילום, לא כולל שישי ושבת.",
   },
   {
     title: "שימוש",
@@ -25,7 +26,7 @@ export const PUBLIC_TERMS = [
   },
   {
     title: "סיור וירטואלי",
-    body: "סיור וירטואלי מסופק כשירות חוזר חודשי (₪50 + מע״מ לחודש). ביטול המנוי בכל עת בהודעה בוואטסאפ 053-352-3379 או בדואר אלקטרוני yoni@visioisrael.com; הביטול נכנס לתוקף תוך 3 ימי עסקים, ללא דמי ביטול.",
+    body: SUBSCRIPTION_NOTICE_TEXT,
   },
   {
     title: "אחריות",

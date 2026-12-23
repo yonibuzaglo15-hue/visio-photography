@@ -1,5 +1,38 @@
 # VISIO Photography
 
+## Grow checkout
+
+Online payment stays off until these server variables are set:
+
+- `GROW_API_KEY`
+- `GROW_USER_ID`
+- `GROW_PAGE_CODE` — the one-time payment page
+- `GROW_RECURRING_PAGE_CODE` — kept for a Grow standing-order page if Grow support issues one
+- `GROW_WALLET_PAGE_CODE` — optional Wallet SDK page. When set, checkout sends `transactionTypes` for card (`1`), Apple Pay (`13`), and Google Pay (`14`)
+- `GROW_API_URL` — optional. Defaults to the Grow sandbox `createPaymentProcess` URL. Set the production Meshulam URL when the Grow account is live.
+
+Without the one-time keys, the order is still saved and the visitor sees: התשלום המקוון ייפתח בקרוב. ניצור איתכם קשר לתיאום התשלום.
+
+The charged amount is computed on the server from the listed package price plus 18% VAT. A client amount is ignored. The package is marked paid only after Grow posts to `/api/payments/grow/notify` and the server calls `approveTransaction`. The success page does not mark an order paid.
+
+In the Grow dashboard, for both the one-time page and the recurring page:
+
+- Success URL: `https://visioisrael.com/checkout/success`
+- Cancel / failure URL: `https://visioisrael.com/checkout/cancel`
+- Server notify URL: `https://visioisrael.com/api/payments/grow/notify`
+
+Grow requires HTTPS notify URLs and does not call localhost.
+
+Apple Pay and Google Pay are not selected by the regular card `pageCode`. Ask Grow for a Wallet SDK page code and set `GROW_WALLET_PAGE_CODE`. In the Grow dashboard, enable Apple Pay and Google Pay on that page. Apple Pay works in Safari and needs domain verification if the page is opened in an iframe: host Grow’s file at `/.well-known/apple-developer-merchantid-domain-association`. Google Pay works in Chrome on Android. Both wallets can be tested only in Grow’s live environment. Grow does not tokenize Apple Pay or Google Pay, so a monthly charge needs a card token. If the customer opted in and paid the package by card, checkout sends `saveCardToken=1` and the notify callback stores the token on the server.
+
+The checkout checkbox is the one-time opt-in, separate from the general terms checkbox. After the tour link is delivered, admin sets that date on the job. The free month ends one calendar month later. The first charge is the next day: ₪59 (₪50 + 18% VAT), then the same amount each month until cancellation. Nothing charges while Grow keys are missing, and nothing charges without the saved token.
+
+A due monthly charge is started only when an admin calls `POST /api/payments/grow/run-due`. That call is not scheduled.
+
+Customer notices are not sent by the site, and there is no SMS path for them. Setting the delivery date queues two WhatsApp templates for manual sending from the business WhatsApp 053-352-3379: at least 7 days before the free month ends, and again about 3 days before. A successful monthly charge queues a charge confirmation. A cancel request queues a cancellation confirmation. Each queue item is logged and emailed to the owner with the customer name, phone, exact Hebrew text, and send date. The operator sends it manually.
+
+To cancel, the customer writes on WhatsApp 053-352-3379 or yoni@visioisrael.com, as the promo terms say. Then stop future charges: mark the order cancelled so the monthly charge is skipped, and if Grow created a standing order, cancel it in the Grow dashboard or with `updateDirectDebit` and `changeStatus=2`. Do not charge a cancelled order again.
+
 Hebrew site for VISIO real-estate photography. Portfolio cards can open a Matterport model or a tour hosted on this site.
 
 ## Adding a virtual tour

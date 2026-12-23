@@ -155,7 +155,7 @@ function openPane(pane) {
   window.dispatchEvent(new CustomEvent("visio-open-work", { detail: { id: pane.prop } }));
 }
 
-export default function DroneFloors({ packages, onNav, showVat, formatPrice }) {
+export default function DroneFloors({ packages, onNav, onChoose, showVat, formatPrice }) {
   const actRef = useRef(null);
   const canvasRef = useRef(null);
   const framesRef = useRef([]);
@@ -451,7 +451,7 @@ export default function DroneFloors({ packages, onNav, showVat, formatPrice }) {
       <div className="visio-drone-live">
         <div className="visio-drone-stage">
           <img className="visio-drone-poster" src="/drone/poster.webp" alt="" />
-          <canvas ref={canvasRef} className="visio-drone-canvas" aria-label="חלונות הבניין עם עבודות שצילמנו. סיור Matterport נפתח באתר חיצוני." />
+          <canvas ref={canvasRef} className="visio-drone-canvas" aria-label="חלונות הבניין עם עבודות שצילמנו — סיור וירטואלי 3D" />
           <DroneHeading />
           <div className="visio-drone-card-slot">
             {cards.map((item) => (
@@ -464,8 +464,14 @@ export default function DroneFloors({ packages, onNav, showVat, formatPrice }) {
                 </div>
                 <p className="visio-drone-desc"><Nums text={item.desc} /></p>
                 {item.note && <p className="visio-drone-note"><Nums text={`* ${item.note}`} /></p>}
-                <button type="button" className="visio-btn visio-drone-cta" onClick={() => onNav("booking")}>
-                  הזמן עכשיו ← תשלום ביום הצילום
+                {item.tier === "signature" && (
+                  <p className="visio-drone-promo">
+                    מבצע: חודש סיור וירטואלי עלינו{" "}
+                    <a href="/promo/signature">*בכפוף לתקנון המבצע</a>
+                  </p>
+                )}
+                <button type="button" className="visio-btn visio-drone-cta" onClick={() => (onChoose ? onChoose(item.id) : onNav("booking"))}>
+                  הזמן ושלם
                 </button>
               </article>
             ))}

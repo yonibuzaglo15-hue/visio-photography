@@ -95,8 +95,9 @@ export default function FullWorks() {
             <div className="visio-portfolio-hover" onClick={e => e.stopPropagation()}>
               {tourHref && (
                 <a className="visio-btn on-image" href={tourHref} style={{ textDecoration: "none" }}
-                  {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer", "aria-label": "סיור וירטואלי 3D, אתר חיצוני" })}>
-                  {p.tour ? "▶ סיור וירטואלי 3D" : "▶ סיור וירטואלי 3D · אתר חיצוני"}
+                  {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  aria-label="סיור וירטואלי 3D">
+                  ▶ סיור וירטואלי 3D
                 </a>
               )}
               {gallery.length > 0 && (
@@ -111,8 +112,9 @@ export default function FullWorks() {
           <div className="visio-mobile-actions">
             {tourHref && (
               <a className="visio-btn" href={tourHref} style={{ textDecoration: "none" }}
-                {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer", "aria-label": "סיור וירטואלי, אתר חיצוני" })}>
-                {p.tour ? "סיור וירטואלי" : "סיור וירטואלי · אתר חיצוני"}
+                {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                aria-label="סיור וירטואלי 3D">
+                סיור וירטואלי 3D
               </a>
             )}
             {gallery.length > 0 && (
