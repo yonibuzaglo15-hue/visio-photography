@@ -1485,3 +1485,6 @@ html.visio-a11y-links a { outline: 2px solid #c9a227; text-decoration: underline
 html.visio-a11y-readable .visio-public, html.visio-a11y-readable .visio-public * { font-family: Arial, "Arial Hebrew", sans-serif !important; letter-spacing: 0 !important; line-height: 1.6; }
 html.visio-a11y-stop *, html.visio-a11y-stop *::before, html.visio-a11y-stop *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 .visio-legal-downloads { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+.visio-subscription-notice { border: 2px solid var(--pub-ink); background: var(--pub-bg-2); padding: 14px 16px; margin: 0 0 20px; }
+.visio-subscription-notice p { margin: 0 0 8px; font-weight: 700; }
+.visio-subscription-consent { margin: 8px 0 16px; }

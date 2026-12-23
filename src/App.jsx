@@ -1154,16 +1154,24 @@ function BookingSection({ chosenPkg }) {
               </div>
             )}
             {form.pkg === "FULL" && (
-              <label className="visio-check-row" htmlFor="booking-subscription-consent">
-                <input
-                  id="booking-subscription-consent"
-                  className="visio-consent-input"
-                  type="checkbox"
-                  checked={subscriptionConsent}
-                  onChange={(event) => setSubscriptionConsent(event.target.checked)}
-                />
-                <span className="visio-copy" style={{ color: C.text }}>אני מאשר/ת חיוב חודשי של ₪50 + מע״מ עבור מנוי הסיור הווירטואלי החל מתום החודש החינמי, ניתן לבטל בכל עת בטופס <a href="/cancel">ביטול מנוי</a>, בוואטסאפ 053-352-3379 או במייל yoni@visioisrael.com. לאחר האישור החיוב החודשי ימשיך אוטומטית עד לביטול.</span>
-              </label>
+              <div className="visio-subscription-consent">
+                <div className="visio-subscription-notice">
+                  <p><strong>מנוי, חידוש וביטול</strong></p>
+                  <p><strong>החיוב החודשי הוא ₪50 + מע״מ, והוא מתחיל רק ביום שאחרי סיום החודש החינמי, ורק אם התיבה למטה מסומנת.</strong></p>
+                  <p><strong>לפחות 7 ימים לפני סיום החודש החינמי, ושוב כ־3 ימים לפני סיומו, תישלח תזכורת בוואטסאפ למספר הטלפון שבטופס, לפני החיוב הראשון.</strong></p>
+                  <p><strong>אפשר לבטל בכל עת בטופס <a href="/cancel">ביטול מנוי</a>, בוואטסאפ 053-352-3379, במייל yoni@visioisrael.com, בטלפון או בהודעה בכתב. הביטול נכנס לתוקף תוך 3 ימי עסקים, בלי דמי ביטול.</strong></p>
+                </div>
+                <label className="visio-check-row" htmlFor="booking-subscription-consent">
+                  <input
+                    id="booking-subscription-consent"
+                    className="visio-consent-input"
+                    type="checkbox"
+                    checked={subscriptionConsent}
+                    onChange={(event) => setSubscriptionConsent(event.target.checked)}
+                  />
+                  <span className="visio-copy" style={{ color: C.text }}>אני מאשר/ת את סעיפי המנוי שלמעלה, בנפרד מהתקנון הכללי.</span>
+                </label>
+              </div>
             )}
             <label className="visio-check-row" htmlFor="booking-owner-consent">
               <input

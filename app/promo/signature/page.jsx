@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import LegalPage from "@/src/legal/LegalPage";
 import PromoTerms from "@/src/legal/PromoTerms";
+import SubscriptionNotice from "@/src/legal/SubscriptionNotice";
 
 const SOURCE = readFileSync(join(process.cwd(), "src/legal/promo-signature.md"), "utf8");
 
@@ -13,6 +14,7 @@ export const metadata = {
 export default function SignaturePromoPage() {
   return (
     <LegalPage kicker="PROMO" title={'תקנון מבצע "חודש סיור וירטואלי עלינו" – חבילת VISIO Signature'}>
+      <SubscriptionNotice />
       <div className="visio-legal-downloads">
         <a className="visio-btn" href="/legal/promo-signature.pdf">הורדת תקנון המבצע</a>
       </div>

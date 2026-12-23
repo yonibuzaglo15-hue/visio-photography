@@ -1,4 +1,5 @@
 import { OWNER_CONSENT_TEXT } from "../../lib/booking-consent.js";
+import { SUBSCRIPTION_NOTICE_TEXT } from "./subscription-notice.js";
 
 // On-site terms. The full PDF is optional: /terms shows a download only when
 // public/terms/visio-terms.pdf is present.
@@ -25,7 +26,7 @@ export const PUBLIC_TERMS = [
   },
   {
     title: "סיור וירטואלי",
-    body: "מנוי הסיור הווירטואלי הוא חיוב חודשי חוזר של ₪50 + מע״מ. החיוב מתחיל רק אחרי החודש החינמי, ורק אם הלקוח אישר במפורש בקופה. אפשר לבטל בכל עת בטופס באתר visioisrael.com/cancel, בוואטסאפ 053-352-3379, בדואר אלקטרוני yoni@visioisrael.com, בטלפון או בהודעה בכתב. הביטול נכנס לתוקף תוך 3 ימי עסקים, בלי דמי ביטול, והחיוב נפסק מאותו מועד. ביטול במהלך החודש החינמי אינו כרוך בחיוב. לפני סיום החודש החינמי תישלח תזכורת. עם הביטול הסיור יורד מהרשת, והתמונות, הסרטון וצילומי הרחפן שנמסרו נשארים אצל הלקוח.",
+    body: SUBSCRIPTION_NOTICE_TEXT,
   },
   {
     title: "אחריות",

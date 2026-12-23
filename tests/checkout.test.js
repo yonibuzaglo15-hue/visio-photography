@@ -52,18 +52,23 @@ describe("subscription consent", () => {
     }, "https://visioisrael.com");
     const order = await getOrder("booking-consent");
     expect(order.subscriptionConsent).toBe(true);
-    expect(order.subscriptionConsentVersion).toBe("2026-12-23-auto");
+    expect(order.subscriptionConsentVersion).toBe("2026-12-23-legal");
     expect(order.subscriptionConsentText).toContain("₪50 + מע״מ");
     expect(Number.isFinite(Date.parse(order.subscriptionConsentAt))).toBe(true);
 
     const scheduled = await scheduleRecurring("booking-consent", "2026-12-23");
     expect(scheduled.ok).toBe(true);
-    expect(scheduled.order.recurringStartsAt).toBe("2027-01-23");
+    expect(scheduled.order.freeMonthEndsAt).toBe("2027-01-23");
+    expect(scheduled.order.firstChargeAt).toBe("2027-01-24");
     expect(scheduled.order.recurringStatus).toBe("scheduled");
     expect(recurringStartDate("2026-01-31")).toBe("2026-02-28");
-    expect(scheduled.order.reminderAt).toBe("2027-01-20");
-    expect(scheduled.order.reminderText).toContain("החודש החינמי מסתיים ב-2027-01-23");
-    expect(scheduled.order.reminderText).toContain("לביטול");
+    expect(scheduled.order.reminderAt).toBe("2027-01-16");
+    expect(scheduled.order.reminderAgainAt).toBe("2027-01-20");
+    expect(scheduled.notices).toHaveLength(2);
+    expect(scheduled.notices[0].channel).toBe("whatsapp");
+    expect(scheduled.notices[0].sentBySite).toBe(false);
+    expect(scheduled.notices[0].text).toContain("וואטסאפ");
+    expect(scheduled.notices.every((item) => !item.text.includes("SMS") || item.text.includes("לא"))).toBe(true);
 
     const cancelled = await cancelSubscription("booking-consent");
     expect(cancelled.order.recurringStatus).toBe("cancelled");

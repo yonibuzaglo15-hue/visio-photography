@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { notifyOwnerOfCancel, parseCancelRequest, saveCancelRequest } from "@/lib/cancel-subscription.js";
+import { cancellationConfirmationTemplate, queueWhatsAppNotice } from "@/lib/payments/notices.js";
 import { clientIp } from "@/lib/public-input.js";
 import { rateLimit } from "@/lib/rate-limit.js";
 
@@ -21,6 +22,13 @@ export async function POST(request) {
   if (!parsed.ok) return NextResponse.json({ success: false, error: parsed.error }, { status: 400 });
   const saved = saveCancelRequest(parsed);
   await notifyOwnerOfCancel(saved);
+  await queueWhatsAppNotice({
+    kind: "cancellation_confirmation",
+    name: saved.name,
+    phone: saved.phone,
+    sendOn: saved.receivedAt.slice(0, 10),
+    text: cancellationConfirmationTemplate({ name: saved.name, reference: saved.id }),
+  });
   return NextResponse.json({
     success: true,
     reference: saved.id,

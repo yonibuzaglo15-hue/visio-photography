@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import { promoHtml } from "../src/legal/promo-markup.js";
 import { BUSINESS_LINE, PUBLIC_TERMS } from "../src/legal/terms.js";
+import { SUBSCRIPTION_NOTICE_LINES, SUBSCRIPTION_NOTICE_TITLE } from "../src/legal/subscription-notice.js";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "public/legal");
@@ -23,6 +24,7 @@ function page(title, body) {
     h1 { font-size: 22pt; font-weight: 500; margin: 0 0 12px; }
     h2 { font-size: 15pt; font-weight: 500; margin: 18px 0 6px; }
     p, li { margin: 0 0 8px; }
+    .notice { border: 2px solid #111; padding: 12px 14px; margin: 0 0 16px; font-weight: 700; }
     .summary { border: 1px solid #ccc; background: #f6f6f6; padding: 12px 14px; margin: 14px 0 18px; }
     .summary p:first-child { font-weight: 700; }
     ul { margin: 6px 0 0; padding-inline-start: 1.2em; }
@@ -50,13 +52,15 @@ function printPdf(htmlPath, pdfPath) {
 }
 
 const promoSource = readFileSync(join(root, "src/legal/promo-signature.md"), "utf8");
-const promoBody = promoHtml(promoSource);
+const noticeBox = `<aside class="notice"><p>${SUBSCRIPTION_NOTICE_TITLE}</p>${SUBSCRIPTION_NOTICE_LINES.map((line) => `<p>${line}</p>`).join("")}</aside>`;
+const promoBody = `${noticeBox}\n${promoHtml(promoSource)}`;
 const promoHtmlPath = "/tmp/promo-signature.html";
 writeFileSync(promoHtmlPath, page("תקנון מבצע", promoBody));
 printPdf(promoHtmlPath, join(outDir, "promo-signature.pdf"));
 
 const termsBody = [
   "<h1>תקנון</h1>",
+  noticeBox,
   `<p>${BUSINESS_LINE}</p>`,
   ...terms.map(([title, body]) => `<h2>${title}</h2><p>${body}</p>`),
 ].join("\n");

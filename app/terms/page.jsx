@@ -1,5 +1,6 @@
 import LegalPage from "@/src/legal/LegalPage";
 import { BUSINESS_LINE, PUBLIC_TERMS } from "@/src/legal/terms";
+import SubscriptionNotice from "@/src/legal/SubscriptionNotice";
 
 export const metadata = {
   title: "תקנון · VISIO Photography",
@@ -9,6 +10,7 @@ export const metadata = {
 export default function TermsPage() {
   return (
     <LegalPage kicker="TERMS" title="תקנון">
+      <SubscriptionNotice />
       <p>{BUSINESS_LINE}</p>
       <p>
         זהו סיכום. הנוסח המלא של התקנון ושל מדיניות הפרטיות נמצא בקובצי ה־PDF. עו״ד פיטר יחליף אותם בנוסח הסופי.
@@ -22,8 +24,6 @@ export default function TermsPage() {
           <li key={term.title}><strong>{term.title}.</strong> {term.body}</li>
         ))}
       </ul>
-      <h2>מנוי הסיור וביטולו</h2>
-      <p>{PUBLIC_TERMS.find((term) => term.title === "סיור וירטואלי")?.body}</p>
       <p><a href="/cancel">ביטול מנוי</a></p>
       <p>
         <a href="/broker-offer">תקנון מבצע מתווכים</a>
