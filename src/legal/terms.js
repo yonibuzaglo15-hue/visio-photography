@@ -9,7 +9,7 @@ export const PUBLIC_TERMS = [
   },
   {
     title: "אספקה",
-    body: "כל הצילומים יסופקו ב-Google Drive תוך 24 עד 48 שעות מהצילום.",
+    body: "כל הצילומים יסופקו ב-Google Drive עד 72 שעות מהצילום, לא כולל שישי ושבת.",
   },
   {
     title: "שימוש",

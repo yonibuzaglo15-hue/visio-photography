@@ -25,6 +25,9 @@ export default function TermsPage() {
       <p>
         <a href="/broker-offer">תקנון מבצע מתווכים</a>
       </p>
+      <p>
+        <a href="/promo/signature">תקנון מבצע: חודש סיור וירטואלי עלינו</a>
+      </p>
     </LegalPage>
   );
 }

@@ -64,7 +64,7 @@ function StoryImage({ id, title, eager = false }) {
 }
 
 /* Full figure, including the suffix, lives in one LTR isolate so RTL cannot
-   split "150+", "24–48", "1+1" or "12+12" across the stat cells. */
+   split "150+", "1+1" or "12+12" across the stat cells. */
 function StatFigure({ value, suffix = "", duration = 1200 }) {
   const ref = useRef(null);
   const [text, setText] = useState(`${value}${suffix}`);
@@ -325,7 +325,7 @@ function HomeSection({ onNav }) {
               <span><span>נדל״ן.</span></span>
               <span><span>בצילום שמוכר.</span></span>
             </h1>
-            <p className="visio-cover-sub"><Bidi>צילום נדל״ן מקצועי · AI Editing · סיורים וירטואליים · משלוח תמונות תוך 24 עד 48 שעות</Bidi></p>
+            <p className="visio-cover-sub"><Bidi>צילום נדל״ן מקצועי · AI Editing · סיורים וירטואליים · משלוח תמונות עד 72 שעות מהצילום, לא כולל שישי ושבת</Bidi></p>
             <div className="visio-cover-btns" data-sc-cue="0 0.78 0 0">
               <button className="visio-btn on-image" onClick={() => onNav("booking")}>הזמן צילום עכשיו</button>
               <button className="visio-btn on-image outline" onClick={() => onNav("portfolio")}>צפה בעבודות</button>
@@ -361,8 +361,8 @@ function HomeSection({ onNav }) {
             <div className="visio-kicker muted">נכסים צולמו</div>
           </div>
           <div className="visio-stat">
-            <div className="visio-stat-num"><span className="visio-stat-figure" dir="ltr" style={{ unicodeBidi: "isolate" }}>24–48</span></div>
-            <div className="visio-kicker muted">שעות לתמונות</div>
+            <div className="visio-stat-num"><span className="visio-stat-figure visio-stat-delivery">עד 72 שעות</span></div>
+            <div className="visio-kicker muted">לא כולל שישי־שבת</div>
           </div>
           <div className="visio-stat">
             <div className="visio-stat-num visio-stat-video">
@@ -507,9 +507,10 @@ function PortfolioSection() {
                   className="visio-btn on-image"
                   href={tourHref}
                   style={{ textDecoration: "none" }}
-                  {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer", "aria-label": "סיור וירטואלי 3D, אתר חיצוני" })}
+                  {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                  aria-label="סיור וירטואלי 3D"
                 >
-                  {p.tour ? "▶ סיור וירטואלי 3D" : "▶ סיור וירטואלי 3D · אתר חיצוני"}
+                  ▶ סיור וירטואלי 3D
                 </a>
               )}
               {gallery.length > 0 && (
@@ -528,9 +529,10 @@ function PortfolioSection() {
                 className="visio-btn"
                 href={tourHref}
                 style={{ textDecoration: "none" }}
-                {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer", "aria-label": "סיור וירטואלי, אתר חיצוני" })}
+                {...(p.tour ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                aria-label="סיור וירטואלי 3D"
               >
-                {p.tour ? "סיור וירטואלי" : "סיור וירטואלי · אתר חיצוני"}
+                סיור וירטואלי 3D
               </a>
             )}
             {gallery.length > 0 && (
@@ -712,6 +714,12 @@ function PricingSection({ onNav }) {
             <div className="visio-credit" style={{ marginTop: 10 }}>{pkg.unit ? `${pkg.unit} · ` : ""}{showVat ? "כולל מע״מ" : "+ מע״מ"}</div>
             <p className="visio-price-desc" dir="rtl"><Bidi numbers>{pkg.desc}</Bidi></p>
             {pkg.note && <p className="visio-price-note" dir="rtl"><Bidi numbers>{`* ${pkg.note}`}</Bidi></p>}
+            {pkg.tier === "signature" && (
+              <p className="visio-promo-line" dir="rtl">
+                מבצע: חודש סיור וירטואלי עלינו{" "}
+                <a href="/promo/signature">*בכפוף לתקנון המבצע</a>
+              </p>
+            )}
             <button className={`visio-btn block${pkg.recommended ? "" : " outline"}`} onClick={() => onNav("booking")} style={{ letterSpacing: ".1em" }}>
               הזמן עכשיו ← תשלום ביום הצילום
             </button>
@@ -1160,6 +1168,7 @@ function CharterSection() {
           <a className="visio-btn" href="/legal/terms.pdf">הורדת התקנון</a>
           <a className="visio-btn outline" href="/legal/privacy.pdf">הורדת מדיניות הפרטיות</a>
         </p>
+        <p className="visio-copy"><strong>אספקה.</strong> כל הצילומים יסופקו ב-Google Drive עד 72 שעות מהצילום, לא כולל שישי ושבת.</p>
         <p className="visio-copy"><a href="/terms">לעמוד התקנון</a></p>
       </div>
     </section>
@@ -1178,7 +1187,7 @@ function AboutSection({ onNav }) {
       <div className="visio-narrow visio-article" data-sc-in>
         <div className="visio-kicker" style={{ marginBottom: 16 }}>החזון שלנו</div>
         <p className="visio-about-lead">
-          בנינו את <span lang="en" dir="ltr">VISIO</span> לסוכנים שעובדים מהר. מזמינים בהודעה אחת, מתאמים מועד שנוח לכם ולבעלי הנכס, ומקבלים תמונות מוכנות לפרסום תוך 24 עד 48 שעות. צילום מקצועי, עיבוד מדויק, ונכס שמושך יותר פניות.
+          בנינו את <span lang="en" dir="ltr">VISIO</span> לסוכנים שעובדים מהר. מזמינים בהודעה אחת, מתאמים מועד שנוח לכם ולבעלי הנכס, ומקבלים תמונות מוכנות לפרסום עד 72 שעות מהצילום, לא כולל שישי ושבת. צילום מקצועי, עיבוד מדויק, ונכס שמושך יותר פניות.
         </p>
       </div>
     </section>
@@ -1188,7 +1197,7 @@ function AboutSection({ onNav }) {
     <section className="visio-section">
       <div className="visio-narrow visio-article">
         <div className="visio-about-grid" data-sc-in data-sc-stagger="50">
-          {[["מהירות", "הספקה תוך 24 עד 48 שעות מהצילום לתיקיית Drive"], ["דיוק", "כל תמונה מעובדת ידנית בנוסף ל-AI"], ["טכנולוגיה", "מצלמת Insta360 X4 · רחפן DJI · סיור וירטואלי 3D"], ["שותפות", "עובדים עם סוכנויות המובילות בדרום"]].map(([title, desc], i) => (
+          {[["מהירות", "הספקה עד 72 שעות מהצילום, לא כולל שישי ושבת, לתיקיית Drive"], ["דיוק", "כל תמונה מעובדת ידנית בנוסף ל-AI"], ["טכנולוגיה", "מצלמת Insta360 X4 · רחפן DJI · סיור וירטואלי 3D"], ["שותפות", "עובדים עם סוכנויות המובילות בדרום"]].map(([title, desc], i) => (
             <div key={title}>
               <div className="visio-about-num">{String(i + 1).padStart(2, "0")}</div>
               <div className="visio-term-title" style={{ marginBottom: 8 }}>{title}</div>
@@ -1373,6 +1382,7 @@ export default function VisioApp() {
           ))}
           <a href="/privacy">מדיניות פרטיות</a>
           <a href="/accessibility">הצהרת נגישות</a>
+          <a href="/promo/signature">תקנון מבצע</a>
           <CookieSettingsButton />
         </div>
         <p className="visio-footer-business">{BUSINESS_LINE}</p>
